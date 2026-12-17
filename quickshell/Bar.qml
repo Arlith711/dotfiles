@@ -64,42 +64,16 @@ PanelWindow { // Creates an invisible root bar for convenience purposes
     id: rightBar
     radius: 8
     implicitHeight: rootBar.height
-    implicitWidth: textMenu.width + 24
+    implicitWidth: menu.width + 24
     color: "white"
     anchors {
       verticalCenter: parent.verticalCenter
       right: parent.right
     }
-    // x: 1200
 
-    Text { id: textMenu; anchors { centerIn: parent } text: "  " }
-
-    MouseArea {
-      anchors.fill: parent
-      onClicked: menu.visible = !menu.visible
-    }
-
-    PopupWindow {
+    Menu {
       id: menu
-      implicitWidth: 200
-      implicitHeight: 200
-      visible: false
-      grabFocus: true
-      color: "transparent"
-
-      anchor {
-        item: rightBar
-        edges: Edges.Bottom | Edges.Right // Is anchored to the [bottom right] of the 'button'
-        gravity: Edges.Bottom | Edges.Left // Opens to the [bottom left] ?
-        margins { top: 38 } // It seems that (top) margin.s only takes effect beginning at 30
-        adjustment: All
-      }
-
-      Rectangle {
-        anchors { fill: parent }
-        radius: 8
-        color: "white"
-      }
+      anchors { fill: parent }
     }
   }
 }

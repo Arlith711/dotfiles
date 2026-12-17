@@ -22,6 +22,7 @@ Item { // Root Object
       horizontalCenter: parent.horizontalCenter // Same as above but horizontally
     }
 
+    // I mostly got this code of block from tony, btw's website [https://tonybtw.com/]
     Repeater { // Creates 10 'blocks' for the widget's workspaces
         model: 10
 

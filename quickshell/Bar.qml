@@ -1,4 +1,5 @@
 // This file manages the actual bar
+import QtQml
 import QtQuick
 import Quickshell
 
@@ -56,6 +57,48 @@ PanelWindow { // Creates an invisible root bar for convenience purposes
       anchors {
         verticalCenter: parent.verticalCenter // Vertically centers workspaces based on root bar's vertical center
         horizontalCenter: parent.horizontalCenter // Same but horizontaly. Don't ask me why some widgets need manual horizontal centering  ̄\_ (ツ)_/ ̄
+      }
+    }
+  }
+  Rectangle {
+    id: rightBar
+    radius: 8
+    implicitHeight: rootBar.height
+    implicitWidth: textMenu.width + 24
+    color: "white"
+    anchors {
+      verticalCenter: parent.verticalCenter
+      right: parent.right
+    }
+    // x: 1200
+
+    Text { id: textMenu; anchors { centerIn: parent } text: "  " }
+
+    MouseArea {
+      anchors.fill: parent
+      onClicked: menu.visible = !menu.visible
+    }
+
+    PopupWindow {
+      id: menu
+      implicitWidth: 200
+      implicitHeight: 200
+      visible: false
+      grabFocus: true
+      color: "transparent"
+
+      anchor {
+        item: rightBar
+        edges: Edges.Bottom | Edges.Right // Is anchored to the [bottom right] of the 'button'
+        gravity: Edges.Bottom | Edges.Left // Opens to the [bottom left] ?
+        margins { top: 38 } // It seems that (top) margin.s only takes effect beginning at 30
+        adjustment: All
+      }
+
+      Rectangle {
+        anchors { fill: parent }
+        radius: 8
+        color: "white"
       }
     }
   }

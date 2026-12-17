@@ -1,58 +1,61 @@
+// This file manages the actual bar
 import QtQuick
 import Quickshell
 
-PanelWindow {
+PanelWindow { // Creates an invisible root bar for convenience purposes
   id: rootBar
 
   height: 30
   anchors { top: true; right: true; left: true }
-  margins { top: 8; right: 8; left: 8 }
-  color: "transparent"
+  margins { top: 8; right: 8; left: 8 } // Pixels between the screen border and the bar.
+  // If you increase the top margin, you should increase the height of the invisible bar above
+  color: "transparent" // Obviously makes the bar transgender (they're everywhere, grr)
 
-  Rectangle { // Date and Time
+  Rectangle { // Creates a white rectangle for clock/date
     id: centerBar
-    radius: 8
-    implicitHeight: rootBar.height; implicitWidth: time.width + 24
+    radius: 8 // Modifies the roundness of the corners
+    implicitHeight: rootBar.height // Makes this clock/date rectangle height equal to the root bar
+    implicitWidth: time.width + 24 // Makes the white rectangle take the width of the clock/date in the Time.qml file + 24 pixels
     color: "white"
-    anchors { horizontalCenter: parent.horizontalCenter }
+    anchors { horizontalCenter: parent.horizontalCenter } // Horizontally centers this rectangle based on the root bar
 
-    Time {
-      id: time
+    Time { // Invoke the Time.qml file. We use 'Time' as an Object because the clock/date file is name Time
+      id: time // Gives the Time.qml file an id in this Bar.qml file so the Rectangle above takes the width of the clock/date
       anchors {
-        verticalCenter: parent.verticalCenter
-        horizontalCenter: parent.horizontalCenter
+        verticalCenter: parent.verticalCenter // Vertically center the clock/date text based on the linked white rectangle 
+        horizontalCenter: parent.horizontalCenter // Same but Horizontally
       }
     }
   }
 
-  Rectangle {
+  Rectangle { // Creates a white rectangle for the Logo
     id: leftBar
-    radius: 8
-    implicitHeight: rootBar.height; width: logo.width
-    // anchors { verticalCenter: parent.verticalCenter }
+    radius: 8 // Roundness of the corners
+    implicitHeight: rootBar.height; width: logo.width // Height = root bar height; Width = Logo width
 
-    Logo {
-      id: logo
-      anchors { verticalCenter: parent.verticalCenter }
+    Logo { // Invokes Logo.qml file
+      id: logo // id to be referenced 
+      anchors { verticalCenter: parent.verticalCenter } // Vertically centers bla bla bla
     }
   }
-  Rectangle {
+
+  Rectangle { // Creates a white rectangle for workspaces widget
     id: notLeftBar
-    radius: 8
-    implicitHeight: rootBar.height; width: works.width + 24
+    radius: 8 // Roundess of corners
+    implicitHeight: rootBar.height; width: works.width + 24 // Height = root bar height; width = workspaces width + 24 pixels
     color: "white"
     anchors {
-      verticalCenter: parent.verticalCenter
-      left: leftBar.right
-      leftMargin: 8
+      verticalCenter: parent.verticalCenter // Vertically centers workspaces based on root bar vertical center
+      left: leftBar.right // Puts workspaces to the right of the Logo
+      leftMargin: 8 // Margin of 8 pixels between workspaces and logo
     }
 
-    Works {
+    Works { // Invoke Works.qml
       id: works
 
       anchors {
-        verticalCenter: parent.verticalCenter
-        horizontalCenter: parent.horizontalCenter
+        verticalCenter: parent.verticalCenter // Vertically centers workspaces based on root bar's vertical center
+        horizontalCenter: parent.horizontalCenter // Same but horizontaly. Don't ask me why some widgets need manual horizontal centering  ̄\_ (ツ)_/ ̄
       }
     }
   }

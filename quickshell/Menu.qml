@@ -5,10 +5,13 @@ import Quickshell
 
 Item {
 
+  property string fontx: "CaskaydiaMono Nerd Font"
+
   Text {
     id: textMenu
     anchors { centerIn: parent }
-    text: "  "
+    text: "  "
+    font { family: fontx; pixelSize: 18 }
   }
 
   MouseArea {

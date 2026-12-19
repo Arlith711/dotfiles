@@ -11,6 +11,7 @@ Item { // Root Object
   id: rootWorks
 
   property string fontx: "CaskaydiaMono Nerd Font" // Sets font. Change it if you wish to 
+  property string fontj: "JetbrainsMono Nerd Font"
   implicitWidth: rowWorks.width // Makes the root Object take the width of all widget's workspaces
 
   RowLayout {
@@ -31,7 +32,7 @@ Item { // Root Object
         property bool isActive: Hyprland.focusedWorkspace?.id === (index + 1)
         text: index + 1
         color: isActive ? "#0db9d7" : (ws ? "#7aa2f7" : "#444b6a") // Changes colors based on actual workspace state; current, unfocused & inactive
-        font { family: fontx; pixelSize: 16; bold: true } // Changes text parameters
+        font { family: fontj; pixelSize: 16; bold: true } // Changes text parameters
 
         MouseArea { // Goes to actual workspace on clicked (go to workspace 8 when 8 is clicked e.g.)
           anchors.fill: parent // Makes the clickable area fill each widget's workspace space

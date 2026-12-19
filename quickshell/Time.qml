@@ -6,7 +6,9 @@ Item { // Root Object
 
   implicitWidth: rowTime.implicitWidth // Makes the root object take the width of the clock/date
 
-  property string fontx: "CaskaydiaMono Nerd Font" // Sets font as 'fontx' (don't as why fontx idk). Change it if you wish to 
+  property string fontx: "CaskaydiaMono Nerd Font" // Sets font as 'fontx' (don't as why fontx idk). Change it if you wish to
+  property string fontj: "JetbrainsMono Nerd Font"
+  property string fonto: "OverpassMono Nerd Font"
   property int fSize: 16 // Sets font size as 'fSize'
 
   SystemClock { id: clock } // Don't really understand what is does but it's mandatory (I think)
@@ -23,12 +25,22 @@ Item { // Root Object
     Text { 
       id: date
       // Creates clock (below)
-      text: Qt.formatDateTime(clock.date, "dd/MM"); font.family: fontx; font.pixelSize: fSize
+      text: Qt.formatDateTime(clock.date, "dd/MM")
+      font {
+        family: fontj
+        pixelSize: fSize
+        bold: true
+      }
     }
     Text { 
       id: time
       // Creates date (abo-TRICKED YOU it's below)
-      text: Qt.formatDateTime(clock.date, "hh:mm"); font.family: fontx; font.pixelSize: fSize
+      text: Qt.formatDateTime(clock.date, "hh:mm")
+      font {
+        family: fontj
+        pixelSize: fSize
+        bold: true
+      }
     }
   }
 }

@@ -6,6 +6,7 @@ import Quickshell
 Item {
 
   property string fontx: "CaskaydiaMono Nerd Font"
+  property string fontj: "JetbrainsMono Nerd Font"
 
   Text {
     id: textMenu
@@ -32,7 +33,7 @@ Item {
       edges: Edges.Bottom | Edges.Right // Is anchored to the [bottom right] of the 'button'
       gravity: Edges.Bottom | Edges.Left // Opens to the [bottom left] ?
       margins { top: 38 } // It seems that (top) margin.s only takes effect beginning at 30
-      adjustment: All
+      // adjustment: All
     }
 
     Rectangle {

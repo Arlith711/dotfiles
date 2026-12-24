@@ -1,6 +1,6 @@
 // This file manages the workspaces' widget (not the genuine workspaces).
-// In this file I will refer to the genuine workspaces as 'Actual workspaceces'
-// and to the widget as.. well 'widget's workspaces' (^ ^)
+// In this file I will refer to the genuine workspaces as 'Actual workspaces'
+// and to the widget workspaces as.. 'widget's workspaces
 import QtQuick
 import QtQuick.Layouts
 import Quickshell
@@ -31,7 +31,7 @@ Item { // Root Object
         property var ws: Hyprland.workspaces.values.find(w => w.id === index + 1)
         property bool isActive: Hyprland.focusedWorkspace?.id === (index + 1)
         text: index + 1
-        color: isActive ? "#0db9d7" : (ws ? "#7aa2f7" : "#444b6a") // Changes colors based on actual workspace state; current, unfocused & inactive
+        color: isActive ? "#ff0000" : (ws ? "#7aa2f7" : "#444b6a") // Changes colors based on actual workspace state; current, unfocused & inactive #0db9d7
         font { family: fontj; pixelSize: 16; bold: true } // Changes text parameters
 
         MouseArea { // Goes to actual workspace on clicked (go to workspace 8 when 8 is clicked e.g.)

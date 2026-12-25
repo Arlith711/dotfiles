@@ -1,6 +1,4 @@
 if status is-interactive
-    abbr -a vc 'sudo vim /etc/nixos/configuration.nix'
-    abbr -a nrs 'sudo nixos-rebuild switch'
     abbr -a vh 'sudo vim /home/pasteak/.config/hypr/hyprland.lua'
     abbr -a vk 'sudo vim /home/pasteak/.config/kitty/kitty.conf'
     abbr -a vf 'sudo vim /home/pasteak/.config/fish/config.fish'

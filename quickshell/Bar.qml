@@ -32,11 +32,10 @@ PanelWindow { // Creates an invisible root bar for convenience purposes
   Rectangle { // Creates a white rectangle for the Logo
     id: leftBar
     radius: 8 // Roundness of the corners
-    implicitHeight: rootBar.height; width: logo.width // Height = root bar height; Width = Logo width
-
-    Logo { // Invokes Logo.qml file
+    implicitHeight: rootBar.height; width: 30 // logo.width // Height = root bar height; Width = Logo width
+    LogoImg { // Invokes Logo.qml file
       id: logo // id to be referenced 
-      anchors { verticalCenter: parent.verticalCenter } // Vertically centers bla bla bla
+      anchors { verticalCenter: parent.verticalCenter; fill: parent } // Vertically centers bla bla bla
     }
   }
 
@@ -77,3 +76,10 @@ PanelWindow { // Creates an invisible root bar for convenience purposes
     }
   }
 }
+
+
+
+
+
+
+
